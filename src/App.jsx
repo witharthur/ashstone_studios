@@ -1,10 +1,3 @@
-import {
-  ChevronDown,
-  ChevronRight,
-  Menu,
-  Search,
-  X,
-} from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import logoImage from "../Logotype.png";
 
@@ -74,6 +67,77 @@ const menuItems = [
   },
   { label: "Buy Now" },
 ];
+
+function SvgIcon({
+  children,
+  size = 24,
+  strokeWidth = 2,
+  className = "",
+  ...props
+}) {
+  return (
+    <svg
+      className={className}
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+      {...props}
+    >
+      {children}
+    </svg>
+  );
+}
+
+function ChevronDown({ size }) {
+  return (
+    <SvgIcon size={size}>
+      <path d="m6 9 6 6 6-6" />
+    </SvgIcon>
+  );
+}
+
+function ChevronRight({ size }) {
+  return (
+    <SvgIcon size={size}>
+      <path d="m9 18 6-6-6-6" />
+    </SvgIcon>
+  );
+}
+
+function MenuIcon({ size }) {
+  return (
+    <SvgIcon size={size}>
+      <path d="M4 6h16" />
+      <path d="M4 12h16" />
+      <path d="M4 18h16" />
+    </SvgIcon>
+  );
+}
+
+function SearchIcon({ size }) {
+  return (
+    <SvgIcon size={size}>
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-4.35-4.35" />
+    </SvgIcon>
+  );
+}
+
+function XIcon({ size }) {
+  return (
+    <SvgIcon size={size}>
+      <path d="M18 6 6 18" />
+      <path d="m6 6 12 12" />
+    </SvgIcon>
+  );
+}
 
 function sanitizeText(value) {
   return String(value ?? "")
@@ -203,7 +267,7 @@ function MobileMenu({ isOpen, onClose }) {
             aria-label="Close menu"
             onClick={onClose}
           >
-            <X aria-hidden="true" size={22} />
+            <XIcon size={22} />
           </button>
         </div>
         <nav aria-label="Mobile primary navigation">
@@ -286,7 +350,7 @@ function Header({
           aria-expanded={isMobileMenuOpen}
           onClick={onOpenMobileMenu}
         >
-          <Menu aria-hidden="true" size={24} />
+          <MenuIcon size={24} />
         </button>
         <LogoLink />
         <div className={`header-search${isSearchOpen ? " is-open" : ""}`}>
@@ -316,7 +380,7 @@ function Header({
             aria-expanded={isSearchOpen}
             onClick={onOpenSearch}
           >
-            <Search aria-hidden="true" size={19} />
+            <SearchIcon size={19} />
           </button>
           <button
             className="icon-button header-search__close"
@@ -325,7 +389,7 @@ function Header({
             tabIndex={isSearchOpen ? 0 : -1}
             onClick={onCloseSearch}
           >
-            <X aria-hidden="true" size={20} />
+            <XIcon size={20} />
           </button>
         </div>
       </div>
